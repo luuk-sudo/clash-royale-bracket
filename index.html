@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172641">
+    <meta name="description" content="Maak eerlijke Clash Royale-toernooigroepen en houd wedstrijden en punten bij.">
+    <title>Royal Arena — Toernooidashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Royal Arena start">
+          <span class="brand-mark" aria-hidden="true">♛</span>
+          <span>ROYAL<span class="brand-accent"> ARENA</span></span>
+        </a>
+        <div class="season-pill"><span class="live-dot"></span> KLAS-TOERNOOI</div>
+        <button class="button button-quiet reset-button" id="reset-tournament" type="button">↻ <span>Nieuw toernooi</span></button>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> DE ARENA IS VAN JULLIE</div>
+            <h1>TIJD VOOR<br><span>DE STRIJD.</span></h1>
+            <p>Verzamel je spelers, verdeel de teams eerlijk en ontdek wie de kroon pakt.</p>
+            <div class="hero-stats">
+              <div><strong id="player-count">0</strong><span>spelers</span></div>
+              <span class="stat-divider"></span>
+              <div><strong id="hero-phase">INSCHRIJVING</strong><span>toernooifase</span></div>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="arena-sun"></div>
+            <div class="arena-tower tower-left"><span>♜</span></div>
+            <div class="arena-tower tower-right"><span>♜</span></div>
+            <div class="arena-crown">♛</div>
+            <div class="arena-ribbon">READY<br><small>FOR BATTLE</small></div>
+            <div class="arena-ground"></div>
+          </div>
+        </section>
+
+        <section class="phase-track" aria-label="Toernooifases">
+          <div class="phase-step active" data-step="registration"><span class="step-number">01</span><span><strong>Inschrijving</strong><small>Spelers aanmelden</small></span></div>
+          <span class="track-line"></span>
+          <div class="phase-step" data-step="groups"><span class="step-number">02</span><span><strong>Groepen</strong><small>Eerlijke verdeling</small></span></div>
+          <span class="track-line"></span>
+          <div class="phase-step" data-step="league"><span class="step-number">03</span><span><strong>Groepsfase</strong><small>Iedereen speelt</small></span></div>
+          <span class="track-line"></span>
+          <div class="phase-step" data-step="knockout"><span class="step-number">04</span><span><strong>Knock-out</strong><small>Win de kroon</small></span></div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel registration-panel" aria-labelledby="registration-title">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> SPELERSBIJDRAGE</div>
+                <h2 id="registration-title">MELD JE AAN</h2>
+              </div>
+              <span class="panel-icon" aria-hidden="true">＋</span>
+            </div>
+            <p class="panel-intro">De docent noteert de voornaam en trophies van iedere speler.</p>
+            <form id="player-form" class="player-form">
+              <label class="field-label" for="player-name">VOORNAAM</label>
+              <input id="player-name" name="name" type="text" maxlength="24" placeholder="Bijv. Alex" autocomplete="off" required>
+              <label class="field-label" for="player-trophies">TROPHY COUNT</label>
+              <div class="input-with-icon">
+                <span aria-hidden="true">🏆</span>
+                <input id="player-trophies" name="trophies" type="number" min="0" max="100000" placeholder="Bijv. 3200" required>
+              </div>
+              <button class="button button-gold button-full" id="add-player" type="submit"><span>＋</span> SPELER TOEVOEGEN</button>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="roster-header">
+              <div><h3>DEELNEMERS</h3><span class="muted" id="roster-caption">Nog niemand aangemeld</span></div>
+              <span class="count-badge" id="roster-count">0</span>
+            </div>
+            <ul class="roster-list" id="roster-list"></ul>
+
+            <div class="group-controls">
+              <label class="field-label" for="group-size">SPELERS PER GROEP</label>
+              <div class="group-size-row">
+                <select id="group-size" aria-label="Spelers per groep">
+                  <option value="3">3 spelers</option>
+                  <option value="4" selected>4 spelers</option>
+                  <option value="5">5 spelers</option>
+                  <option value="6">6 spelers</option>
+                  <option value="7">7 spelers</option>
+                  <option value="8">8 spelers</option>
+                  <option value="9">9 spelers</option>
+                  <option value="10">10 spelers</option>
+                </select>
+                <button class="button button-blue" id="create-groups" type="button" disabled>CREËER GROEPEN <span>→</span></button>
+              </div>
+              <p class="hint">Spelers met een vergelijkbaar aantal trophies worden eerlijk over de groepen verdeeld.</p>
+            </div>
+          </section>
+
+          <section class="panel tournament-panel" aria-labelledby="tournament-title">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> HET TOERNOOI</div>
+                <h2 id="tournament-title">DE ARENA</h2>
+              </div>
+              <span class="arena-status" id="arena-status"><span class="status-dot"></span> WACHT OP SPELERS</span>
+            </div>
+            <div class="arena-content" id="arena-content">
+              <div class="empty-arena">
+                <div class="empty-crown" aria-hidden="true">♛</div>
+                <h3>DE ARENA WACHT</h3>
+                <p>Meld minstens twee spelers aan en maak daarna de groepen om het toernooi te starten.</p>
+                <div class="empty-towers" aria-hidden="true"><span>♜</span><span class="empty-swords">⚔</span><span>♜</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel scoreboard-panel" aria-labelledby="scoreboard-title">
+          <div class="panel-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> DE RACE NAAR DE KROON</div>
+              <h2 id="scoreboard-title">RANGLIJST</h2>
+            </div>
+            <div class="points-legend"><span class="win-point">WIN +3</span><span class="loss-point">VERLIES +1</span></div>
+          </div>
+          <div class="scoreboard-body" id="scoreboard-body">
+            <p class="scoreboard-empty">De ranglijst verschijnt zodra de eerste wedstrijd is gespeeld.</p>
+          </div>
+        </section>
+      </main>
+      <footer><span class="footer-crown">♛</span> ROYAL ARENA <span class="footer-separator">•</span> SPEEL EERLIJK. SPEEL ALS EEN KAMPIOEN.</footer>
+    </div>
+    <dialog class="confirm-dialog" id="reset-dialog">
+      <form method="dialog">
+        <div class="dialog-crown" aria-hidden="true">♛</div>
+        <h2>NIEUW TOERNOOI?</h2>
+        <p>De spelers, uitslagen en punten van dit toernooi worden verwijderd.</p>
+        <div class="dialog-actions">
+          <button class="button button-quiet" value="cancel">ANNULEREN</button>
+          <button class="button button-danger" id="confirm-reset" value="reset">WIS ALLES</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
